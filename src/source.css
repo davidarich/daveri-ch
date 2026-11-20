@@ -1,1 +1,175 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --font-sans: "Inter", "Arial", sans-serif;
+  --color-ink: #050708;
+  --color-panel: #101619;
+  --color-cyan: #36dcff;
+  --color-lime: #8cff72;
+  --color-muted: #c5cdd1;
+}
+
+:root {
+  color-scheme: dark;
+}
+html {
+  scroll-padding-top: 90px;
+}
+body {
+  background: #050708;
+  color: #e7ecef;
+}
+.light-mode {
+  color-scheme: light;
+  background: #f4f7f8;
+  color: #20292d;
+}
+.light-mode .site-nav {
+  background: rgba(244, 247, 248, 0.94);
+  border-color: #aab7bd;
+}
+.light-mode .surface {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: #aab7bd;
+}
+.light-mode .body-muted {
+  color: #526168;
+}
+.light-mode .hero-copy {
+  color: #20292d;
+}
+.light-mode .wireframe {
+  opacity: 0.32;
+}
+.light-mode .experience-copy {
+  color: #435159;
+}
+.light-mode .timeline-line {
+  background: #54c93f;
+}
+.light-mode .theme-toggle {
+  color: #20292d;
+  border-color: #68777e;
+}
+.light-mode body {
+  background: #ffffff;
+  color: #20292d;
+}
+.light-mode .text-lime {
+  color: #54c93f;
+}
+.light-mode #projects .project-type {
+  color: #20292d;
+}
+.light-mode .wireframe {
+  background-image:
+    linear-gradient(rgba(20, 28, 32, 0.78) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 28, 32, 0.78) 1px, transparent 1px);
+}
+.light-mode .wireframe:after {
+  background: radial-gradient(ellipse at 50% 15%, transparent 5%, #ffffff 78%);
+}
+.light-mode .nav-link {
+  color: #263238;
+}
+.site-nav {
+  background: rgba(5, 7, 8, 0.92);
+  backdrop-filter: blur(14px);
+}
+.gradient-strip {
+  background: linear-gradient(135deg, #36dcff 50%, #8cff72 100%);
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.wireframe {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 12px;
+  opacity: 0.78;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(235, 245, 248, 0.72) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(235, 245, 248, 0.72) 1px, transparent 1px);
+  background-size: 58px 36px;
+  transform: perspective(360px) rotateX(58deg) scale(1.65);
+  transform-origin: 50% 0%;
+  mask-image: linear-gradient(to bottom, black 0%, black 48%, transparent 100%);
+}
+.wireframe:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 15%, transparent 5%, #050708 78%);
+}
+.section-heading {
+  font-family: "Archivo Black", sans-serif;
+  color: #36dcff;
+  letter-spacing: -0.035em;
+}
+.section-rule {
+  height: 2px;
+  flex: 1;
+  background: linear-gradient(90deg, #36dcff, #8cff72);
+}
+.surface {
+  background: linear-gradient(
+    135deg,
+    rgba(22, 29, 32, 0.96),
+    rgba(10, 14, 16, 0.96)
+  );
+  border: 1px solid rgba(190, 205, 211, 0.72);
+  border-radius: 13px;
+  box-shadow: 0 0 18px rgba(54, 220, 255, 0.045);
+}
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #36dcff;
+  color: #36dcff;
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.light-mode #toggleKnob {
+  color: #050708;
+  border-color: #050708;
+}
+.timeline-line {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  background: #75ed60;
+}
+.timeline-dot {
+  position: absolute;
+  left: -33px;
+  top: 5px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #8cff72;
+  box-shadow: 0 0 12px rgba(140, 255, 114, 0.4);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tech-pill,
+  .nav-link,
+  .surface {
+    transition: all 0.18s ease;
+  }
+  .surface:hover {
+    border-color: #36dcff;
+    box-shadow: 0 0 22px rgba(54, 220, 255, 0.11);
+    transform: translateY(-2px);
+  }
+  .tech-pill:hover {
+    background: rgba(54, 220, 255, 0.1);
+  }
+}
