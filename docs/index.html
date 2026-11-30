@@ -19,7 +19,31 @@
   </head>
   <body class="font-sans antialiased">
     <header class="site-nav sticky top-0 z-50 border-b border-white/40">
-      <div class="mx-auto flex h-16 max-w-7xl items-center gap-7 px-5 sm:px-8">
+      <div
+        id="navRow"
+        class="mx-auto flex h-16 max-w-7xl items-center gap-7 px-5 sm:px-8"
+      >
+        <button
+          id="navMenuButton"
+          class="nav-menu-btn h-9 w-9 shrink-0 items-center justify-center rounded-md text-slate-200 hover:text-cyan"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-controls="mainNav"
+          aria-expanded="false"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
         <a
           href="#home"
           aria-label="Dave Rich home"
@@ -28,6 +52,7 @@
           <span class="text-cyan">D</span><span class="text-lime">R</span>
         </a>
         <nav
+          id="mainNav"
           aria-label="Main navigation"
           class="flex items-center gap-4 sm:gap-8"
         >
@@ -70,6 +95,65 @@
         </button>
       </div>
     </header>
+    <script>
+      // Collapse the top nav into a hamburger menu whenever it doesn't fit.
+      (() => {
+        const header = document.querySelector("header.site-nav");
+        const row = document.getElementById("navRow");
+        const menuButton = document.getElementById("navMenuButton");
+        const nav = document.getElementById("mainNav");
+
+        function setMenuOpen(open) {
+          header.classList.toggle("nav-open", open);
+          menuButton.setAttribute("aria-expanded", String(open));
+          menuButton.setAttribute(
+            "aria-label",
+            open ? "Close navigation menu" : "Open navigation menu",
+          );
+        }
+
+        function updateNavLayout() {
+          const wasCollapsed = header.classList.contains("nav-collapsed");
+          // Measure the full-width layout (no paint happens in between).
+          header.classList.remove("nav-collapsed");
+          const style = getComputedStyle(row);
+          const gap = parseFloat(style.columnGap) || 0;
+          const visible = Array.from(row.children).filter(
+            (el) => getComputedStyle(el).display !== "none",
+          );
+          const required =
+            parseFloat(style.paddingLeft) +
+            parseFloat(style.paddingRight) +
+            visible.reduce(
+              (sum, el) => sum + el.getBoundingClientRect().width,
+              0,
+            ) +
+            gap * Math.max(visible.length - 1, 0);
+          const collapse = required > row.clientWidth;
+          header.classList.toggle("nav-collapsed", collapse);
+          if (!collapse || !wasCollapsed) setMenuOpen(false);
+        }
+
+        menuButton.addEventListener("click", () =>
+          setMenuOpen(!header.classList.contains("nav-open")),
+        );
+        nav.addEventListener("click", (event) => {
+          if (event.target.closest("a")) setMenuOpen(false);
+        });
+        document.addEventListener("click", (event) => {
+          if (!header.contains(event.target)) setMenuOpen(false);
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && header.classList.contains("nav-open")) {
+            setMenuOpen(false);
+            menuButton.focus();
+          }
+        });
+        window.addEventListener("resize", updateNavLayout, { passive: true });
+        document.fonts?.ready.then(updateNavLayout);
+        updateNavLayout();
+      })();
+    </script>
 
     <main>
       <section
@@ -175,7 +259,7 @@
               </p>
               <div class="mt-auto flex flex-wrap gap-3 pt-3">
                 <span class="tech-pill">Go</span
-                ><span class="tech-pill">DNS</span
+                ><span class="tech-pill">DNS</span>
               </div>
             </article>
             <article class="surface flex min-h-36 flex-col p-5">
@@ -186,7 +270,9 @@
                 Professional @ Webbula
               </p>
               <p class="body-muted mt-1 text-sm text-slate-300">
-                Monitor and report DNS configuration issues at scale. Architected with Scheduler Agent Supervisor pattern for reliablity.
+                Monitor and report DNS configuration issues at scale.
+                Architected with Scheduler Agent Supervisor pattern for
+                reliability.
               </p>
               <div class="mt-auto flex flex-wrap gap-3 pt-3">
                 <span class="tech-pill">Go</span
@@ -204,7 +290,9 @@
                 Professional @ Expedient
               </p>
               <p class="body-muted mt-1 text-sm text-slate-300">
-                CLI to spin up a full development environment inside of a Kubernetes cluster in seconds. Integrated with Symfony framework.
+                CLI to spin up a full development environment inside of a
+                Kubernetes cluster in seconds. Integrated with Symfony
+                framework.
               </p>
               <div class="mt-auto flex flex-wrap gap-3 pt-3">
                 <span class="tech-pill">Kubernetes</span
@@ -321,9 +409,9 @@
                 Expedient, Pittsburgh, PA
               </p>
               <p class="experience-copy mt-1 text-sm text-slate-300">
-                Developed internal PHP applications and Go microservices, adopted
-                Kubernetes and GitOps, optimized multi-region ETL runtime by
-                90%, and helped achieve 99.99% uptime.
+                Developed internal PHP applications and Go microservices,
+                adopted Kubernetes and GitOps, optimized multi-region ETL
+                runtime by 90%, and helped achieve 99.99% uptime.
               </p>
             </article>
             <article class="relative">
@@ -443,8 +531,8 @@
         if (!sections.length) return;
 
         const headerHeight =
-          document.querySelector("header.site-nav")?.getBoundingClientRect().height ||
-          64;
+          document.querySelector("header.site-nav")?.getBoundingClientRect()
+            .height || 64;
         const scrollPos = window.scrollY + headerHeight + 48;
 
         // Ensure the last section (e.g., Experience) activates near the bottom of the page
@@ -479,7 +567,7 @@
             scrollTicking = true;
           }
         },
-        { passive: true }
+        { passive: true },
       );
 
       window.addEventListener("resize", updateActiveSectionOnScroll, {
