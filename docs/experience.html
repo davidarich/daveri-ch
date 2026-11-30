@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050708" />
+    <title>Experience — Dave Rich</title>
+    <meta
+      name="description"
+      content="Work experience of Dave Rich — cloud software engineering, Go, Kubernetes, AWS, and infrastructure operations."
+    />
+    <link rel="stylesheet" href="/publish.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="font-sans antialiased">
+    <header class="site-nav sticky top-0 z-50 border-b border-white/40">
+      <div
+        id="navRow"
+        class="mx-auto flex h-16 max-w-7xl items-center gap-7 px-5 sm:px-8"
+      >
+        <button
+          id="navMenuButton"
+          class="nav-menu-btn h-9 w-9 shrink-0 items-center justify-center rounded-md text-slate-200 hover:text-cyan"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-controls="mainNav"
+          aria-expanded="false"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <a
+          href="/"
+          aria-label="Dave Rich home"
+          class="font-display text-3xl tracking-tight"
+        >
+          <span class="text-cyan">D</span><span class="text-lime">R</span>
+        </a>
+        <nav
+          id="mainNav"
+          aria-label="Main navigation"
+          class="flex items-center gap-4 sm:gap-8"
+        >
+          <a
+            class="nav-link border-b-2 py-5 text-sm border-transparent font-semibold text-slate-200 hover:border-lime hover:text-cyan"
+            href="/"
+            >HOME</a
+          >
+          <a
+            class="nav-link border-b-2 py-5 text-sm border-transparent font-semibold text-slate-200 hover:border-lime hover:text-cyan"
+            href="/projects.html"
+            >PROJECTS</a
+          >
+          <a
+            class="nav-link border-b-2 py-5 text-sm border-cyan font-bold text-cyan"
+            href="/experience.html"
+            >EXPERIENCE</a
+          >
+        </nav>
+        <!--<div
+          class="gradient-strip ml-auto hidden h-16 w-36 -skew-x-12 opacity-90 sm:block"
+        ></div>-->
+        <button
+          id="themeToggle"
+          class="theme-toggle ml-auto flex h-9 w-14 shrink-0 items-center rounded-full border border-white/50 p-1 text-white"
+          type="button"
+          aria-label="Toggle light and dark theme"
+          aria-pressed="false"
+        >
+          <span
+            id="toggleKnob"
+            class="bg- flex h-7 w-7 items-center justify-center rounded-full border-1 border-white/50 text-lg text-slate-200 shadow"
+            >☾</span
+          >
+        </button>
+      </div>
+    </header>
+    <script>
+// Collapse the top nav into a hamburger menu whenever it doesn't fit.
+(() => {
+  const header = document.querySelector("header.site-nav");
+  const row = document.getElementById("navRow");
+  const menuButton = document.getElementById("navMenuButton");
+  const nav = document.getElementById("mainNav");
+
+  function setMenuOpen(open) {
+    header.classList.toggle("nav-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute(
+      "aria-label",
+      open ? "Close navigation menu" : "Open navigation menu",
+    );
+  }
+
+  function updateNavLayout() {
+    const wasCollapsed = header.classList.contains("nav-collapsed");
+    // Measure the full-width layout (no paint happens in between).
+    header.classList.remove("nav-collapsed");
+    const style = getComputedStyle(row);
+    const gap = parseFloat(style.columnGap) || 0;
+    const visible = Array.from(row.children).filter(
+      (el) => getComputedStyle(el).display !== "none",
+    );
+    const required =
+      parseFloat(style.paddingLeft) +
+      parseFloat(style.paddingRight) +
+      visible.reduce(
+        (sum, el) => sum + el.getBoundingClientRect().width,
+        0,
+      ) +
+      gap * Math.max(visible.length - 1, 0);
+    const collapse = required > row.clientWidth;
+    header.classList.toggle("nav-collapsed", collapse);
+    if (!collapse || !wasCollapsed) setMenuOpen(false);
+  }
+
+  menuButton.addEventListener("click", () =>
+    setMenuOpen(!header.classList.contains("nav-open")),
+  );
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setMenuOpen(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (!header.contains(event.target)) setMenuOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && header.classList.contains("nav-open")) {
+      setMenuOpen(false);
+      menuButton.focus();
+    }
+  });
+  window.addEventListener("resize", updateNavLayout, { passive: true });
+  document.fonts?.ready.then(updateNavLayout);
+  updateNavLayout();
+})();
+
+    </script>
+
+    <main>
+      <div class="mx-auto max-w-7xl space-y-8 px-5 pt-10 pb-16 sm:px-8">
+        <section>
+          <div class="mb-3 flex items-center gap-4">
+            <h1 class="section-heading text-3xl sm:text-4xl">EXPERIENCE</h1>
+            <div class="section-rule"></div>
+          </div>
+          <div class="space-y-4">
+            <article id="professional-development" class="surface scroll-mt-24 p-5 sm:p-6">
+              <div
+                class="flex flex-wrap items-baseline justify-between gap-x-4"
+              >
+                <h2 class="text-2xl font-extrabold text-lime">
+                  Professional Development
+                </h2>
+                <span class="text-sm font-semibold">Nov 2025 – Present</span>
+              </div>
+              <p class="text-sm font-semibold">
+                Pittsburgh, PA
+              </p>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Summary</h3>
+              <p class="body-muted mt-1 text-slate-300">Achieved CKAD certification, configured Proxmox lab environments for CKA/CKAD study, and streamlined workflows using local LLMs and Claude Code.</p>
+            </article>
+            <article id="cloud-software-engineer-webbula" class="surface scroll-mt-24 p-5 sm:p-6">
+              <div
+                class="flex flex-wrap items-baseline justify-between gap-x-4"
+              >
+                <h2 class="text-2xl font-extrabold text-lime">
+                  Cloud Software Engineer
+                </h2>
+                <span class="text-sm font-semibold">Nov 2023 – Oct 2025</span>
+              </div>
+              <p class="text-sm font-semibold">
+                Webbula, Wexford, PA
+              </p>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Summary</h3>
+              <p class="body-muted mt-1 text-slate-300">Built DNS validation and monitoring systems with Go, developed high-throughput email verification, automated AWS infrastructure with Terraform, and strengthened CI pipelines.</p>
+            </article>
+            <article id="software-engineer-expedient" class="surface scroll-mt-24 p-5 sm:p-6">
+              <div
+                class="flex flex-wrap items-baseline justify-between gap-x-4"
+              >
+                <h2 class="text-2xl font-extrabold text-lime">
+                  Software Engineer
+                </h2>
+                <span class="text-sm font-semibold">Sep 2017 – Apr 2022</span>
+              </div>
+              <p class="text-sm font-semibold">
+                Expedient, Pittsburgh, PA
+              </p>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Summary</h3>
+              <p class="body-muted mt-1 text-slate-300">Developed internal PHP applications and Go microservices, adopted Kubernetes and GitOps, optimized multi-region ETL runtime by 90%, and helped achieve 99.99% uptime.</p>
+            </article>
+            <article id="senior-technician-expedient" class="surface scroll-mt-24 p-5 sm:p-6">
+              <div
+                class="flex flex-wrap items-baseline justify-between gap-x-4"
+              >
+                <h2 class="text-2xl font-extrabold text-lime">
+                  Senior Technician
+                </h2>
+                <span class="text-sm font-semibold">Apr 2017 – Sep 2017</span>
+              </div>
+              <p class="text-sm font-semibold">
+                Expedient, Pittsburgh, PA
+              </p>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Summary</h3>
+              <p class="body-muted mt-1 text-slate-300">Built an infrastructure alert-processing application and managed Linux systems and server operations.</p>
+            </article>
+            <article id="technician-expedient" class="surface scroll-mt-24 p-5 sm:p-6">
+              <div
+                class="flex flex-wrap items-baseline justify-between gap-x-4"
+              >
+                <h2 class="text-2xl font-extrabold text-lime">
+                  Technician
+                </h2>
+                <span class="text-sm font-semibold">Mar 2015 – Apr 2017</span>
+              </div>
+              <p class="text-sm font-semibold">
+                Expedient, Pittsburgh, PA
+              </p>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Summary</h3>
+              <p class="body-muted mt-1 text-slate-300">Supported managed backup environments across more than 6,000 servers and automated operational tasks with scripting.</p>
+            </article>
+            <article id="analyst-expedient" class="surface scroll-mt-24 p-5 sm:p-6">
+              <div
+                class="flex flex-wrap items-baseline justify-between gap-x-4"
+              >
+                <h2 class="text-2xl font-extrabold text-lime">
+                  Analyst
+                </h2>
+                <span class="text-sm font-semibold">Aug 2014 – Mar 2015</span>
+              </div>
+              <p class="text-sm font-semibold">
+                Expedient, Pittsburgh, PA
+              </p>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Summary</h3>
+              <p class="body-muted mt-1 text-slate-300">Handled customer support intake and triage, and updated virtual machine resources using VMware vSphere.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <footer
+      class="border-t border-white/20 px-5 py-6 text-center text-xs text-slate-400"
+    >
+      © <span id="year"></span> Dave Rich
+    </footer>
+
+    <script>
+const root = document.documentElement;
+const toggle = document.getElementById("themeToggle");
+const knob = document.getElementById("toggleKnob");
+const preference = window.matchMedia("(prefers-color-scheme: light)");
+const saved = localStorage.getItem("dave-rich-theme");
+let mode = saved || (preference.matches ? "light" : "dark");
+
+function applyTheme(nextMode) {
+  mode = nextMode;
+  root.classList.toggle("light-mode", mode === "light");
+  toggle.setAttribute("aria-pressed", String(mode === "light"));
+  knob.style.transform =
+    mode === "light" ? "translateX(18px)" : "translateX(0)";
+  knob.textContent = mode === "light" ? "☀" : "☾";
+}
+applyTheme(mode);
+toggle.addEventListener("click", () => {
+  const next = mode === "dark" ? "light" : "dark";
+  localStorage.setItem("dave-rich-theme", next);
+  applyTheme(next);
+});
+preference.addEventListener?.("change", (event) => {
+  if (!localStorage.getItem("dave-rich-theme"))
+    applyTheme(event.matches ? "light" : "dark");
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+
+    </script>
+  </body>
+</html>

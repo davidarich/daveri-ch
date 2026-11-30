@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Certified Kubernetes Administrator (CKA)",
+    "issuer": "Cloud Native Computing Foundation",
+    "date": "Expected completion December 2026",
+    "inProgress": true,
+    "icon": "images/cka.svg#wheel"
+  },
+  {
+    "name": "Certified Kubernetes Application Developer (CKAD)",
+    "issuer": "Cloud Native Computing Foundation",
+    "date": "Oct 2026",
+    "inProgress": false,
+    "icon": "images/ckad.png"
+  },
+  {
+    "name": "AWS Certified Cloud Practitioner",
+    "issuer": "Amazon Web Services",
+    "date": "Sep 2023 · Recertified Sep 2026",
+    "inProgress": false,
+    "icon": "images/aws_cloud_practicioner.png"
+  }
+]

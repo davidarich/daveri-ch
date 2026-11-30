@@ -1,0 +1,43 @@
+---
+layout: base.njk
+title: Experience — Dave Rich
+description: Work experience of Dave Rich — cloud software engineering, Go, Kubernetes, AWS, and infrastructure operations.
+permalink: /experience.html
+---
+      <div class="mx-auto max-w-7xl space-y-8 px-5 pt-10 pb-16 sm:px-8">
+        <section>
+          <div class="mb-3 flex items-center gap-4">
+            <h1 class="section-heading text-3xl sm:text-4xl">EXPERIENCE</h1>
+            <div class="section-rule"></div>
+          </div>
+          <div class="space-y-4">
+            {%- for job in experience %}
+            <article id="{{ job.slug }}" class="surface scroll-mt-24 p-5 sm:p-6">
+              <div
+                class="flex flex-wrap items-baseline justify-between gap-x-4"
+              >
+                <h2 class="text-2xl font-extrabold text-lime">
+                  {{ job.title }}
+                </h2>
+                <span class="text-sm font-semibold">{{ job.dates }}</span>
+              </div>
+              <p class="text-sm font-semibold">
+                {% if job.company %}{{ job.company }}, {% endif %}{{ job.location }}
+              </p>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Summary</h3>
+              <p class="body-muted mt-1 text-slate-300">{{ job.summary }}</p>
+              {%- if job.details | length %}
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Details</h3>
+              <ul
+                class="body-muted mt-1 list-disc space-y-1.5 pl-5 text-slate-300 marker:text-cyan"
+              >
+                {%- for detail in job.details %}
+                <li>{{ detail }}</li>
+                {%- endfor %}
+              </ul>
+              {%- endif %}
+            </article>
+            {%- endfor %}
+          </div>
+        </section>
+      </div>

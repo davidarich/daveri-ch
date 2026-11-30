@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050708" />
+    <title>Projects — Dave Rich</title>
+    <meta
+      name="description"
+      content="Professional and personal software projects by Dave Rich — Go, Kubernetes, AWS, Rust, and infrastructure automation."
+    />
+    <link rel="stylesheet" href="/publish.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="font-sans antialiased">
+    <header class="site-nav sticky top-0 z-50 border-b border-white/40">
+      <div
+        id="navRow"
+        class="mx-auto flex h-16 max-w-7xl items-center gap-7 px-5 sm:px-8"
+      >
+        <button
+          id="navMenuButton"
+          class="nav-menu-btn h-9 w-9 shrink-0 items-center justify-center rounded-md text-slate-200 hover:text-cyan"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-controls="mainNav"
+          aria-expanded="false"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <a
+          href="/"
+          aria-label="Dave Rich home"
+          class="font-display text-3xl tracking-tight"
+        >
+          <span class="text-cyan">D</span><span class="text-lime">R</span>
+        </a>
+        <nav
+          id="mainNav"
+          aria-label="Main navigation"
+          class="flex items-center gap-4 sm:gap-8"
+        >
+          <a
+            class="nav-link border-b-2 py-5 text-sm border-transparent font-semibold text-slate-200 hover:border-lime hover:text-cyan"
+            href="/"
+            >HOME</a
+          >
+          <a
+            class="nav-link border-b-2 py-5 text-sm border-cyan font-bold text-cyan"
+            href="/projects.html"
+            >PROJECTS</a
+          >
+          <a
+            class="nav-link border-b-2 py-5 text-sm border-transparent font-semibold text-slate-200 hover:border-lime hover:text-cyan"
+            href="/experience.html"
+            >EXPERIENCE</a
+          >
+        </nav>
+        <!--<div
+          class="gradient-strip ml-auto hidden h-16 w-36 -skew-x-12 opacity-90 sm:block"
+        ></div>-->
+        <button
+          id="themeToggle"
+          class="theme-toggle ml-auto flex h-9 w-14 shrink-0 items-center rounded-full border border-white/50 p-1 text-white"
+          type="button"
+          aria-label="Toggle light and dark theme"
+          aria-pressed="false"
+        >
+          <span
+            id="toggleKnob"
+            class="bg- flex h-7 w-7 items-center justify-center rounded-full border-1 border-white/50 text-lg text-slate-200 shadow"
+            >☾</span
+          >
+        </button>
+      </div>
+    </header>
+    <script>
+// Collapse the top nav into a hamburger menu whenever it doesn't fit.
+(() => {
+  const header = document.querySelector("header.site-nav");
+  const row = document.getElementById("navRow");
+  const menuButton = document.getElementById("navMenuButton");
+  const nav = document.getElementById("mainNav");
+
+  function setMenuOpen(open) {
+    header.classList.toggle("nav-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute(
+      "aria-label",
+      open ? "Close navigation menu" : "Open navigation menu",
+    );
+  }
+
+  function updateNavLayout() {
+    const wasCollapsed = header.classList.contains("nav-collapsed");
+    // Measure the full-width layout (no paint happens in between).
+    header.classList.remove("nav-collapsed");
+    const style = getComputedStyle(row);
+    const gap = parseFloat(style.columnGap) || 0;
+    const visible = Array.from(row.children).filter(
+      (el) => getComputedStyle(el).display !== "none",
+    );
+    const required =
+      parseFloat(style.paddingLeft) +
+      parseFloat(style.paddingRight) +
+      visible.reduce(
+        (sum, el) => sum + el.getBoundingClientRect().width,
+        0,
+      ) +
+      gap * Math.max(visible.length - 1, 0);
+    const collapse = required > row.clientWidth;
+    header.classList.toggle("nav-collapsed", collapse);
+    if (!collapse || !wasCollapsed) setMenuOpen(false);
+  }
+
+  menuButton.addEventListener("click", () =>
+    setMenuOpen(!header.classList.contains("nav-open")),
+  );
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setMenuOpen(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (!header.contains(event.target)) setMenuOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && header.classList.contains("nav-open")) {
+      setMenuOpen(false);
+      menuButton.focus();
+    }
+  });
+  window.addEventListener("resize", updateNavLayout, { passive: true });
+  document.fonts?.ready.then(updateNavLayout);
+  updateNavLayout();
+})();
+
+    </script>
+
+    <main>
+      <div class="mx-auto max-w-7xl space-y-8 px-5 pt-10 pb-16 sm:px-8">
+        <section>
+          <div class="mb-3 flex items-center gap-4">
+            <h1 class="section-heading text-3xl sm:text-4xl">PROJECTS</h1>
+            <div class="section-rule"></div>
+          </div>
+          <div class="space-y-4">
+            <article
+              id="dns-validation-toolkit"
+              class="surface scroll-mt-24 p-5 sm:p-6"
+            >
+              <h2 class="text-2xl font-extrabold text-lime">
+                DNS Validation Toolkit
+                <svg
+                  class="ml-1 inline-block h-5 w-5 align-[-0.05em] text-cyan"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  role="img"
+                  aria-label="Highlighted project"
+                >
+                  <title>Highlighted project</title>
+                  <path
+                    d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"
+                  />
+                </svg>
+              </h2>
+              <p class="project-type text-sm font-semibold">
+                Professional @ Webbula
+              </p>
+              <div class="mt-3 flex flex-wrap gap-3">
+                <span class="tech-pill">Go</span>
+                <span class="tech-pill">DNS</span>
+              </div>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Role</h3>
+              <p class="body-muted mt-1 text-slate-300">Sole Developer</p>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Summary</h3>
+              <p class="body-muted mt-1 text-slate-300">
+                Go library and CLI to validate DNS records including SPF, DKIM, DMARC according to RFC specifications. Can also perform lookups against DNSBL lists.
+              </p>
+            </article>
+            <article
+              id="cloud-dns-monitoring-system"
+              class="surface scroll-mt-24 p-5 sm:p-6"
+            >
+              <h2 class="text-2xl font-extrabold text-lime">
+                Cloud DNS Monitoring System
+                <svg
+                  class="ml-1 inline-block h-5 w-5 align-[-0.05em] text-cyan"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  role="img"
+                  aria-label="Highlighted project"
+                >
+                  <title>Highlighted project</title>
+                  <path
+                    d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"
+                  />
+                </svg>
+              </h2>
+              <p class="project-type text-sm font-semibold">
+                Professional @ Webbula
+              </p>
+              <div class="mt-3 flex flex-wrap gap-3">
+                <span class="tech-pill">Go</span>
+                <span class="tech-pill">AWS</span>
+                <span class="tech-pill">ECS</span>
+                <span class="tech-pill">SQS</span>
+                <span class="tech-pill">Monitoring</span>
+              </div>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Role</h3>
+              <p class="body-muted mt-1 text-slate-300">Sole Developer</p>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Summary</h3>
+              <p class="body-muted mt-1 text-slate-300">
+                Monitor and report DNS configuration issues at scale. Architected with Scheduler Agent Supervisor pattern for reliability.
+              </p>
+            </article>
+            <article
+              id="developer-environment-cli"
+              class="surface scroll-mt-24 p-5 sm:p-6"
+            >
+              <h2 class="text-2xl font-extrabold text-lime">
+                Developer Environment CLI
+                <svg
+                  class="ml-1 inline-block h-5 w-5 align-[-0.05em] text-cyan"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  role="img"
+                  aria-label="Highlighted project"
+                >
+                  <title>Highlighted project</title>
+                  <path
+                    d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"
+                  />
+                </svg>
+              </h2>
+              <p class="project-type text-sm font-semibold">
+                Professional @ Expedient
+              </p>
+              <div class="mt-3 flex flex-wrap gap-3">
+                <span class="tech-pill">Kubernetes</span>
+                <span class="tech-pill">Skaffold</span>
+                <span class="tech-pill">Bash</span>
+                <span class="tech-pill">PHP</span>
+                <span class="tech-pill">Symfony</span>
+              </div>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Role</h3>
+              <p class="body-muted mt-1 text-slate-300">Lead Developer</p>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Summary</h3>
+              <p class="body-muted mt-1 text-slate-300">
+                CLI to spin up a full development environment inside of a Kubernetes cluster in seconds. Integrated with Symfony framework.
+              </p>
+            </article>
+            <article
+              id="infrastructure-delivery-platform"
+              class="surface scroll-mt-24 p-5 sm:p-6"
+            >
+              <h2 class="text-2xl font-extrabold text-lime">
+                Infrastructure Delivery Platform
+                <svg
+                  class="ml-1 inline-block h-5 w-5 align-[-0.05em] text-cyan"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  role="img"
+                  aria-label="Highlighted project"
+                >
+                  <title>Highlighted project</title>
+                  <path
+                    d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"
+                  />
+                </svg>
+              </h2>
+              <p class="project-type text-sm font-semibold">
+                Professional @ Expedient
+              </p>
+              <div class="mt-3 flex flex-wrap gap-3">
+                <span class="tech-pill">Kubernetes</span>
+                <span class="tech-pill">Terraform</span>
+                <span class="tech-pill">Ansible</span>
+                <span class="tech-pill">Argo Workflows</span>
+                <span class="tech-pill">IaC</span>
+              </div>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Role</h3>
+              <p class="body-muted mt-1 text-slate-300">Lead Developer/Architect</p>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Summary</h3>
+              <p class="body-muted mt-1 text-slate-300">
+                Automated infrastructure provisioning with Terraform and Ansible for Kubernetes and MySQL clusters.
+              </p>
+            </article>
+            <article
+              id="neo-launcher"
+              class="surface scroll-mt-24 p-5 sm:p-6"
+            >
+              <h2 class="text-2xl font-extrabold text-lime">
+                Neo Launcher
+                <svg
+                  class="ml-1 inline-block h-5 w-5 align-[-0.05em] text-cyan"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  role="img"
+                  aria-label="Highlighted project"
+                >
+                  <title>Highlighted project</title>
+                  <path
+                    d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"
+                  />
+                </svg>
+              </h2>
+              <p class="project-type text-sm font-semibold">
+                Personal Project
+              </p>
+              <div class="mt-3 flex flex-wrap gap-3">
+                <span class="tech-pill">Rust</span>
+                <span class="tech-pill">EGUI</span>
+                <span class="tech-pill">Windows</span>
+              </div>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Role</h3>
+              <p class="body-muted mt-1 text-slate-300">Sole Developer</p>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Summary</h3>
+              <p class="body-muted mt-1 text-slate-300">
+                Portable desktop app to optimize rapid context switching by caching window positions and launching built in scripts.
+              </p>
+            </article>
+            <article
+              id="nv-ssd-guard"
+              class="surface scroll-mt-24 p-5 sm:p-6"
+            >
+              <h2 class="text-2xl font-extrabold text-lime">
+                NV SSD Guard
+                <svg
+                  class="ml-1 inline-block h-5 w-5 align-[-0.05em] text-cyan"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  role="img"
+                  aria-label="Highlighted project"
+                >
+                  <title>Highlighted project</title>
+                  <path
+                    d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"
+                  />
+                </svg>
+              </h2>
+              <p class="project-type text-sm font-semibold">
+                Personal Project
+              </p>
+              <div class="mt-3 flex flex-wrap gap-3">
+                <span class="tech-pill">Rust</span>
+                <span class="tech-pill">EGUI</span>
+                <span class="tech-pill">Windows</span>
+              </div>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Role</h3>
+              <p class="body-muted mt-1 text-slate-300">Sole Developer</p>
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Summary</h3>
+              <p class="body-muted mt-1 text-slate-300">
+                User friendly app to stop bugged NVIDIA Windows drivers from ruining SSDs. Released on the same day the issue was reported.
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <footer
+      class="border-t border-white/20 px-5 py-6 text-center text-xs text-slate-400"
+    >
+      © <span id="year"></span> Dave Rich
+    </footer>
+
+    <script>
+const root = document.documentElement;
+const toggle = document.getElementById("themeToggle");
+const knob = document.getElementById("toggleKnob");
+const preference = window.matchMedia("(prefers-color-scheme: light)");
+const saved = localStorage.getItem("dave-rich-theme");
+let mode = saved || (preference.matches ? "light" : "dark");
+
+function applyTheme(nextMode) {
+  mode = nextMode;
+  root.classList.toggle("light-mode", mode === "light");
+  toggle.setAttribute("aria-pressed", String(mode === "light"));
+  knob.style.transform =
+    mode === "light" ? "translateX(18px)" : "translateX(0)";
+  knob.textContent = mode === "light" ? "☀" : "☾";
+}
+applyTheme(mode);
+toggle.addEventListener("click", () => {
+  const next = mode === "dark" ? "light" : "dark";
+  localStorage.setItem("dave-rich-theme", next);
+  applyTheme(next);
+});
+preference.addEventListener?.("change", (event) => {
+  if (!localStorage.getItem("dave-rich-theme"))
+    applyTheme(event.matches ? "light" : "dark");
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+
+    </script>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+[
+  {
+    "slug": "professional-development",
+    "title": "Professional Development",
+    "location": "Pittsburgh, PA",
+    "dates": "Nov 2025 – Present",
+    "summary": "Achieved CKAD certification, configured Proxmox lab environments for CKA/CKAD study, and streamlined workflows using local LLMs and Claude Code.",
+    "details": []
+  },
+  {
+    "slug": "cloud-software-engineer-webbula",
+    "title": "Cloud Software Engineer",
+    "company": "Webbula",
+    "location": "Wexford, PA",
+    "dates": "Nov 2023 – Oct 2025",
+    "summary": "Built DNS validation and monitoring systems with Go, developed high-throughput email verification, automated AWS infrastructure with Terraform, and strengthened CI pipelines.",
+    "details": []
+  },
+  {
+    "slug": "software-engineer-expedient",
+    "title": "Software Engineer",
+    "company": "Expedient",
+    "location": "Pittsburgh, PA",
+    "dates": "Sep 2017 – Apr 2022",
+    "summary": "Developed internal PHP applications and Go microservices, adopted Kubernetes and GitOps, optimized multi-region ETL runtime by 90%, and helped achieve 99.99% uptime.",
+    "details": []
+  },
+  {
+    "slug": "senior-technician-expedient",
+    "title": "Senior Technician",
+    "company": "Expedient",
+    "location": "Pittsburgh, PA",
+    "dates": "Apr 2017 – Sep 2017",
+    "summary": "Built an infrastructure alert-processing application and managed Linux systems and server operations.",
+    "details": []
+  },
+  {
+    "slug": "technician-expedient",
+    "title": "Technician",
+    "company": "Expedient",
+    "location": "Pittsburgh, PA",
+    "dates": "Mar 2015 – Apr 2017",
+    "summary": "Supported managed backup environments across more than 6,000 servers and automated operational tasks with scripting.",
+    "details": []
+  },
+  {
+    "slug": "analyst-expedient",
+    "title": "Analyst",
+    "company": "Expedient",
+    "location": "Pittsburgh, PA",
+    "dates": "Aug 2014 – Mar 2015",
+    "summary": "Handled customer support intake and triage, and updated virtual machine resources using VMware vSphere.",
+    "details": []
+  }
+]

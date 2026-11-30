@@ -9,7 +9,7 @@
       name="description"
       content="Dave Rich — Software Engineer in Pittsburgh, PA. Go, Kubernetes, cloud infrastructure, and reliable software."
     />
-    <link rel="stylesheet" href="./publish.css" />
+    <link rel="stylesheet" href="/publish.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -45,7 +45,7 @@
           </svg>
         </button>
         <a
-          href="#home"
+          href="/"
           aria-label="Dave Rich home"
           class="font-display text-3xl tracking-tight"
         >
@@ -57,23 +57,18 @@
           class="flex items-center gap-4 sm:gap-8"
         >
           <a
-            class="nav-link border-b-2 border-cyan py-5 text-sm font-bold text-cyan"
-            href="#home"
+            class="nav-link border-b-2 py-5 text-sm border-cyan font-bold text-cyan"
+            href="/"
             >HOME</a
           >
           <a
-            class="nav-link border-b-2 border-transparent py-5 text-sm font-semibold text-slate-200 hover:border-lime hover:text-cyan"
-            href="#certs"
-            >CERTS</a
-          >
-          <a
-            class="nav-link border-b-2 border-transparent py-5 text-sm font-semibold text-slate-200 hover:border-lime hover:text-cyan"
-            href="#projects"
+            class="nav-link border-b-2 py-5 text-sm border-transparent font-semibold text-slate-200 hover:border-lime hover:text-cyan"
+            href="/projects.html"
             >PROJECTS</a
           >
           <a
-            class="nav-link border-b-2 border-transparent py-5 text-sm font-semibold text-slate-200 hover:border-lime hover:text-cyan"
-            href="#experience"
+            class="nav-link border-b-2 py-5 text-sm border-transparent font-semibold text-slate-200 hover:border-lime hover:text-cyan"
+            href="/experience.html"
             >EXPERIENCE</a
           >
         </nav>
@@ -82,7 +77,7 @@
         ></div>-->
         <button
           id="themeToggle"
-          class="theme-toggle flex h-9 w-14 shrink-0 items-center rounded-full border border-white/50 p-1 text-white"
+          class="theme-toggle ml-auto flex h-9 w-14 shrink-0 items-center rounded-full border border-white/50 p-1 text-white"
           type="button"
           aria-label="Toggle light and dark theme"
           aria-pressed="false"
@@ -96,63 +91,64 @@
       </div>
     </header>
     <script>
-      // Collapse the top nav into a hamburger menu whenever it doesn't fit.
-      (() => {
-        const header = document.querySelector("header.site-nav");
-        const row = document.getElementById("navRow");
-        const menuButton = document.getElementById("navMenuButton");
-        const nav = document.getElementById("mainNav");
+// Collapse the top nav into a hamburger menu whenever it doesn't fit.
+(() => {
+  const header = document.querySelector("header.site-nav");
+  const row = document.getElementById("navRow");
+  const menuButton = document.getElementById("navMenuButton");
+  const nav = document.getElementById("mainNav");
 
-        function setMenuOpen(open) {
-          header.classList.toggle("nav-open", open);
-          menuButton.setAttribute("aria-expanded", String(open));
-          menuButton.setAttribute(
-            "aria-label",
-            open ? "Close navigation menu" : "Open navigation menu",
-          );
-        }
+  function setMenuOpen(open) {
+    header.classList.toggle("nav-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute(
+      "aria-label",
+      open ? "Close navigation menu" : "Open navigation menu",
+    );
+  }
 
-        function updateNavLayout() {
-          const wasCollapsed = header.classList.contains("nav-collapsed");
-          // Measure the full-width layout (no paint happens in between).
-          header.classList.remove("nav-collapsed");
-          const style = getComputedStyle(row);
-          const gap = parseFloat(style.columnGap) || 0;
-          const visible = Array.from(row.children).filter(
-            (el) => getComputedStyle(el).display !== "none",
-          );
-          const required =
-            parseFloat(style.paddingLeft) +
-            parseFloat(style.paddingRight) +
-            visible.reduce(
-              (sum, el) => sum + el.getBoundingClientRect().width,
-              0,
-            ) +
-            gap * Math.max(visible.length - 1, 0);
-          const collapse = required > row.clientWidth;
-          header.classList.toggle("nav-collapsed", collapse);
-          if (!collapse || !wasCollapsed) setMenuOpen(false);
-        }
+  function updateNavLayout() {
+    const wasCollapsed = header.classList.contains("nav-collapsed");
+    // Measure the full-width layout (no paint happens in between).
+    header.classList.remove("nav-collapsed");
+    const style = getComputedStyle(row);
+    const gap = parseFloat(style.columnGap) || 0;
+    const visible = Array.from(row.children).filter(
+      (el) => getComputedStyle(el).display !== "none",
+    );
+    const required =
+      parseFloat(style.paddingLeft) +
+      parseFloat(style.paddingRight) +
+      visible.reduce(
+        (sum, el) => sum + el.getBoundingClientRect().width,
+        0,
+      ) +
+      gap * Math.max(visible.length - 1, 0);
+    const collapse = required > row.clientWidth;
+    header.classList.toggle("nav-collapsed", collapse);
+    if (!collapse || !wasCollapsed) setMenuOpen(false);
+  }
 
-        menuButton.addEventListener("click", () =>
-          setMenuOpen(!header.classList.contains("nav-open")),
-        );
-        nav.addEventListener("click", (event) => {
-          if (event.target.closest("a")) setMenuOpen(false);
-        });
-        document.addEventListener("click", (event) => {
-          if (!header.contains(event.target)) setMenuOpen(false);
-        });
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape" && header.classList.contains("nav-open")) {
-            setMenuOpen(false);
-            menuButton.focus();
-          }
-        });
-        window.addEventListener("resize", updateNavLayout, { passive: true });
-        document.fonts?.ready.then(updateNavLayout);
-        updateNavLayout();
-      })();
+  menuButton.addEventListener("click", () =>
+    setMenuOpen(!header.classList.contains("nav-open")),
+  );
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setMenuOpen(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (!header.contains(event.target)) setMenuOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && header.classList.contains("nav-open")) {
+      setMenuOpen(false);
+      menuButton.focus();
+    }
+  });
+  window.addEventListener("resize", updateNavLayout, { passive: true });
+  document.fonts?.ready.then(updateNavLayout);
+  updateNavLayout();
+})();
+
     </script>
 
     <main>
@@ -227,7 +223,25 @@
           <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
             <article class="surface flex min-h-36 items-center gap-4 p-4">
               <div
-                class="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-lime text-4xl text-slate-950"
+                class="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border-2 border-dashed border-current text-lime"
+              >
+                <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+                  <use href="images/cka.svg#wheel" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="leading-tight font-bold text-lime">
+                  Certified Kubernetes Administrator (CKA)
+                </h3>
+                <p class="body-muted mt-2 text-sm text-slate-300">
+                  Cloud Native Computing Foundation
+                </p>
+                <p class="mt-2 text-sm font-bold">Expected completion December 2026</p>
+              </div>
+            </article>
+            <article class="surface flex min-h-36 items-center gap-4 p-4">
+              <div
+                class="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-lime p-2 text-4xl text-slate-950"
               >
                 <img src="images/ckad.png" />
               </div>
@@ -243,7 +257,7 @@
             </article>
             <article class="surface flex min-h-36 items-center gap-4 p-4">
               <div
-                class="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-lime text-4xl text-slate-950"
+                class="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-lime p-2 text-4xl text-slate-950"
               >
                 <img src="images/aws_cloud_practicioner.png" />
               </div>
@@ -254,9 +268,7 @@
                 <p class="body-muted mt-2 text-sm text-slate-300">
                   Amazon Web Services
                 </p>
-                <p class="mt-2 text-sm font-bold">
-                  Sep 2023 · Recertified Sep 2026
-                </p>
+                <p class="mt-2 text-sm font-bold">Sep 2023 · Recertified Sep 2026</p>
               </div>
             </article>
           </div>
@@ -276,13 +288,11 @@
                 Professional @ Webbula
               </p>
               <p class="body-muted mt-1 text-sm text-slate-300">
-                Go library and CLI to validate DNS records including SPF, DKIM,
-                DMARC according to RFC specifications. Can also perform lookups
-                against DNSBL lists.
+                Go library and CLI to validate DNS records including SPF, DKIM, DMARC according to RFC specifications. Can also perform lookups against DNSBL lists.
               </p>
               <div class="mt-auto flex flex-wrap gap-3 pt-3">
-                <span class="tech-pill">Go</span
-                ><span class="tech-pill">DNS</span>
+                <span class="tech-pill">Go</span>
+                <span class="tech-pill">DNS</span>
               </div>
             </article>
             <article class="surface flex min-h-36 flex-col p-5">
@@ -293,16 +303,14 @@
                 Professional @ Webbula
               </p>
               <p class="body-muted mt-1 text-sm text-slate-300">
-                Monitor and report DNS configuration issues at scale.
-                Architected with Scheduler Agent Supervisor pattern for
-                reliability.
+                Monitor and report DNS configuration issues at scale. Architected with Scheduler Agent Supervisor pattern for reliability.
               </p>
               <div class="mt-auto flex flex-wrap gap-3 pt-3">
-                <span class="tech-pill">Go</span
-                ><span class="tech-pill">AWS</span
-                ><span class="tech-pill">ECS</span
-                ><span class="tech-pill">SQS</span
-                ><span class="tech-pill">Monitoring</span>
+                <span class="tech-pill">Go</span>
+                <span class="tech-pill">AWS</span>
+                <span class="tech-pill">ECS</span>
+                <span class="tech-pill">SQS</span>
+                <span class="tech-pill">Monitoring</span>
               </div>
             </article>
             <article class="surface flex min-h-36 flex-col p-5">
@@ -313,15 +321,13 @@
                 Professional @ Expedient
               </p>
               <p class="body-muted mt-1 text-sm text-slate-300">
-                CLI to spin up a full development environment inside of a
-                Kubernetes cluster in seconds. Integrated with Symfony
-                framework.
+                CLI to spin up a full development environment inside of a Kubernetes cluster in seconds. Integrated with Symfony framework.
               </p>
               <div class="mt-auto flex flex-wrap gap-3 pt-3">
-                <span class="tech-pill">Kubernetes</span
-                ><span class="tech-pill">Skaffold</span
-                ><span class="tech-pill">Bash</span
-                ><span class="tech-pill">PHP</span>
+                <span class="tech-pill">Kubernetes</span>
+                <span class="tech-pill">Skaffold</span>
+                <span class="tech-pill">Bash</span>
+                <span class="tech-pill">PHP</span>
                 <span class="tech-pill">Symfony</span>
               </div>
             </article>
@@ -333,43 +339,55 @@
                 Professional @ Expedient
               </p>
               <p class="body-muted mt-1 text-sm text-slate-300">
-                Automated infrastructure provisioning with Terraform and Ansible
-                for Kubernetes and MySQL clusters.
+                Automated infrastructure provisioning with Terraform and Ansible for Kubernetes and MySQL clusters.
               </p>
               <div class="mt-auto flex flex-wrap gap-3 pt-3">
-                <span class="tech-pill">Kubernetes</span
-                ><span class="tech-pill">Terraform</span
-                ><span class="tech-pill">Ansible</span
-                ><span class="tech-pill">Argo Workflows</span
-                ><span class="tech-pill">IaC</span>
+                <span class="tech-pill">Kubernetes</span>
+                <span class="tech-pill">Terraform</span>
+                <span class="tech-pill">Ansible</span>
+                <span class="tech-pill">Argo Workflows</span>
+                <span class="tech-pill">IaC</span>
               </div>
             </article>
             <article class="surface flex min-h-36 flex-col p-5">
-              <h3 class="text-xl font-extrabold text-lime">Neo Launcher</h3>
-              <p class="project-type text-sm font-semibold">Personal Project</p>
+              <h3 class="text-xl font-extrabold text-lime">
+                Neo Launcher
+              </h3>
+              <p class="project-type text-sm font-semibold">
+                Personal Project
+              </p>
               <p class="body-muted mt-1 text-sm text-slate-300">
-                Portable desktop app to optimize rapid context switching by
-                caching window positions and launching built in scripts.
+                Portable desktop app to optimize rapid context switching by caching window positions and launching built in scripts.
               </p>
               <div class="mt-auto flex flex-wrap gap-3 pt-3">
-                <span class="tech-pill">Rust</span
-                ><span class="tech-pill">AI</span
-                ><span class="tech-pill">Windows</span>
+                <span class="tech-pill">Rust</span>
+                <span class="tech-pill">EGUI</span>
+                <span class="tech-pill">Windows</span>
               </div>
             </article>
             <article class="surface flex min-h-36 flex-col p-5">
-              <h3 class="text-xl font-extrabold text-lime">NV SSD Guard</h3>
-              <p class="project-type text-sm font-semibold">Personal Project</p>
+              <h3 class="text-xl font-extrabold text-lime">
+                NV SSD Guard
+              </h3>
+              <p class="project-type text-sm font-semibold">
+                Personal Project
+              </p>
               <p class="body-muted mt-1 text-sm text-slate-300">
-                User friendly app to stop bugged NVIDIA Windows drivers from
-                ruining SSDs. Released on the same day the issue was reported.
+                User friendly app to stop bugged NVIDIA Windows drivers from ruining SSDs. Released on the same day the issue was reported.
               </p>
               <div class="mt-auto flex flex-wrap gap-3 pt-3">
-                <span class="tech-pill">Rust</span
-                ><span class="tech-pill">AI</span
-                ><span class="tech-pill">Windows</span>
+                <span class="tech-pill">Rust</span>
+                <span class="tech-pill">EGUI</span>
+                <span class="tech-pill">Windows</span>
               </div>
             </article>
+          </div>
+          <div class="mt-6 text-center">
+            <a
+              class="inline-block rounded-full border-2 border-cyan px-6 py-2.5 text-sm font-bold text-cyan hover:bg-cyan hover:text-ink"
+              href="/projects.html"
+              >See more project details</a
+            >
           </div>
         </section>
 
@@ -394,9 +412,7 @@
                 Pittsburgh, PA
               </p>
               <p class="experience-copy mt-1 text-sm text-slate-300">
-                Achieved CKAD certification, configured Proxmox lab environments
-                for CKA/CKAD study, and streamlined workflows using local LLMs
-                and Claude Code.
+                Achieved CKAD certification, configured Proxmox lab environments for CKA/CKAD study, and streamlined workflows using local LLMs and Claude Code.
               </p>
             </article>
             <article class="relative">
@@ -413,9 +429,7 @@
                 Webbula, Wexford, PA
               </p>
               <p class="experience-copy mt-1 text-sm text-slate-300">
-                Built DNS validation and monitoring systems with Go, developed
-                high-throughput email verification, automated AWS infrastructure
-                with Terraform, and strengthened CI pipelines.
+                Built DNS validation and monitoring systems with Go, developed high-throughput email verification, automated AWS infrastructure with Terraform, and strengthened CI pipelines.
               </p>
             </article>
             <article class="relative">
@@ -432,9 +446,7 @@
                 Expedient, Pittsburgh, PA
               </p>
               <p class="experience-copy mt-1 text-sm text-slate-300">
-                Developed internal PHP applications and Go microservices,
-                adopted Kubernetes and GitOps, optimized multi-region ETL
-                runtime by 90%, and helped achieve 99.99% uptime.
+                Developed internal PHP applications and Go microservices, adopted Kubernetes and GitOps, optimized multi-region ETL runtime by 90%, and helped achieve 99.99% uptime.
               </p>
             </article>
             <article class="relative">
@@ -451,8 +463,7 @@
                 Expedient, Pittsburgh, PA
               </p>
               <p class="experience-copy mt-1 text-sm text-slate-300">
-                Built an infrastructure alert-processing application and managed
-                Linux systems and server operations.
+                Built an infrastructure alert-processing application and managed Linux systems and server operations.
               </p>
             </article>
             <article class="relative">
@@ -460,15 +471,16 @@
               <div
                 class="flex flex-wrap items-baseline justify-between gap-x-4"
               >
-                <h3 class="text-xl font-extrabold text-lime">Technician</h3>
+                <h3 class="text-xl font-extrabold text-lime">
+                  Technician
+                </h3>
                 <span class="text-sm">Mar 2015 – Apr 2017</span>
               </div>
               <p class="experience-copy text-sm text-slate-300">
                 Expedient, Pittsburgh, PA
               </p>
               <p class="experience-copy mt-1 text-sm text-slate-300">
-                Supported managed backup environments across more than 6,000
-                servers and automated operational tasks with scripting.
+                Supported managed backup environments across more than 6,000 servers and automated operational tasks with scripting.
               </p>
             </article>
             <article class="relative">
@@ -476,20 +488,29 @@
               <div
                 class="flex flex-wrap items-baseline justify-between gap-x-4"
               >
-                <h3 class="text-xl font-extrabold text-lime">Analyst</h3>
+                <h3 class="text-xl font-extrabold text-lime">
+                  Analyst
+                </h3>
                 <span class="text-sm">Aug 2014 – Mar 2015</span>
               </div>
               <p class="experience-copy text-sm text-slate-300">
                 Expedient, Pittsburgh, PA
               </p>
               <p class="experience-copy mt-1 text-sm text-slate-300">
-                Handled customer support intake and triage, and updated virtual
-                machine resources using VMware vSphere.
+                Handled customer support intake and triage, and updated virtual machine resources using VMware vSphere.
               </p>
             </article>
           </div>
+          <div class="mt-6 text-center">
+            <a
+              class="inline-block rounded-full border-2 border-cyan px-6 py-2.5 text-sm font-bold text-cyan hover:bg-cyan hover:text-ink"
+              href="/experience.html"
+              >See more work experience details</a
+            >
+          </div>
         </section>
       </div>
+
     </main>
 
     <footer
@@ -499,104 +520,33 @@
     </footer>
 
     <script>
-      const root = document.documentElement;
-      const toggle = document.getElementById("themeToggle");
-      const knob = document.getElementById("toggleKnob");
-      const preference = window.matchMedia("(prefers-color-scheme: light)");
-      const saved = localStorage.getItem("dave-rich-theme");
-      let mode = saved || (preference.matches ? "light" : "dark");
+const root = document.documentElement;
+const toggle = document.getElementById("themeToggle");
+const knob = document.getElementById("toggleKnob");
+const preference = window.matchMedia("(prefers-color-scheme: light)");
+const saved = localStorage.getItem("dave-rich-theme");
+let mode = saved || (preference.matches ? "light" : "dark");
 
-      function applyTheme(nextMode) {
-        mode = nextMode;
-        root.classList.toggle("light-mode", mode === "light");
-        toggle.setAttribute("aria-pressed", String(mode === "light"));
-        knob.style.transform =
-          mode === "light" ? "translateX(18px)" : "translateX(0)";
-        knob.textContent = mode === "light" ? "☀" : "☾";
-      }
-      applyTheme(mode);
-      toggle.addEventListener("click", () => {
-        const next = mode === "dark" ? "light" : "dark";
-        localStorage.setItem("dave-rich-theme", next);
-        applyTheme(next);
-      });
-      preference.addEventListener?.("change", (event) => {
-        if (!localStorage.getItem("dave-rich-theme"))
-          applyTheme(event.matches ? "light" : "dark");
-      });
-      document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
+function applyTheme(nextMode) {
+  mode = nextMode;
+  root.classList.toggle("light-mode", mode === "light");
+  toggle.setAttribute("aria-pressed", String(mode === "light"));
+  knob.style.transform =
+    mode === "light" ? "translateX(18px)" : "translateX(0)";
+  knob.textContent = mode === "light" ? "☀" : "☾";
+}
+applyTheme(mode);
+toggle.addEventListener("click", () => {
+  const next = mode === "dark" ? "light" : "dark";
+  localStorage.setItem("dave-rich-theme", next);
+  applyTheme(next);
+});
+preference.addEventListener?.("change", (event) => {
+  if (!localStorage.getItem("dave-rich-theme"))
+    applyTheme(event.matches ? "light" : "dark");
+});
+document.getElementById("year").textContent = new Date().getFullYear();
 
-    <script>
-      const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-      const sections = navLinks
-        .map((link) => {
-          const id = link.getAttribute("href")?.slice(1);
-          const el = id ? document.getElementById(id) : null;
-          return el ? { id, el, link } : null;
-        })
-        .filter(Boolean);
-
-      function setActiveNav(activeId) {
-        navLinks.forEach((link) => {
-          const isActive = link.getAttribute("href") === `#${activeId}`;
-          link.classList.toggle("border-cyan", isActive);
-          link.classList.toggle("text-cyan", isActive);
-          link.classList.toggle("font-bold", isActive);
-
-          link.classList.toggle("border-transparent", !isActive);
-          link.classList.toggle("text-slate-200", !isActive);
-          link.classList.toggle("font-semibold", !isActive);
-        });
-      }
-
-      function updateActiveSectionOnScroll() {
-        if (!sections.length) return;
-
-        const headerHeight =
-          document.querySelector("header.site-nav")?.getBoundingClientRect()
-            .height || 64;
-        const scrollPos = window.scrollY + headerHeight + 48;
-
-        // Ensure the last section (e.g., Experience) activates near the bottom of the page
-        const nearBottom =
-          window.innerHeight + window.scrollY >=
-          document.documentElement.scrollHeight - 24;
-
-        if (nearBottom) {
-          setActiveNav(sections[sections.length - 1].id);
-          return;
-        }
-
-        let currentId = sections[0].id;
-        for (const section of sections) {
-          if (section.el.offsetTop <= scrollPos) {
-            currentId = section.id;
-          }
-        }
-
-        setActiveNav(currentId);
-      }
-
-      let scrollTicking = false;
-      window.addEventListener(
-        "scroll",
-        () => {
-          if (!scrollTicking) {
-            window.requestAnimationFrame(() => {
-              updateActiveSectionOnScroll();
-              scrollTicking = false;
-            });
-            scrollTicking = true;
-          }
-        },
-        { passive: true },
-      );
-
-      window.addEventListener("resize", updateActiveSectionOnScroll, {
-        passive: true,
-      });
-      updateActiveSectionOnScroll();
     </script>
   </body>
 </html>

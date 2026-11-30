@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "dns-validation-toolkit",
+    "name": "DNS Validation Toolkit",
+    "type": "Professional @ Webbula",
+    "highlighted": true,
+    "role": "Sole Developer",
+    "summary": "Go library and CLI to validate DNS records including SPF, DKIM, DMARC according to RFC specifications. Can also perform lookups against DNSBL lists.",
+    "details": [],
+    "tech": ["Go", "DNS"]
+  },
+  {
+    "slug": "cloud-dns-monitoring-system",
+    "name": "Cloud DNS Monitoring System",
+    "type": "Professional @ Webbula",
+    "highlighted": true,
+    "role": "Sole Developer",
+    "summary": "Monitor and report DNS configuration issues at scale. Architected with Scheduler Agent Supervisor pattern for reliability.",
+    "details": [],
+    "tech": ["Go", "AWS", "ECS", "SQS", "Monitoring"]
+  },
+  {
+    "slug": "developer-environment-cli",
+    "name": "Developer Environment CLI",
+    "type": "Professional @ Expedient",
+    "highlighted": true,
+    "role": "Lead Developer",
+    "summary": "CLI to spin up a full development environment inside of a Kubernetes cluster in seconds. Integrated with Symfony framework.",
+    "details": [],
+    "tech": ["Kubernetes", "Skaffold", "Bash", "PHP", "Symfony"]
+  },
+  {
+    "slug": "infrastructure-delivery-platform",
+    "name": "Infrastructure Delivery Platform",
+    "type": "Professional @ Expedient",
+    "highlighted": true,
+    "role": "Lead Developer/Architect",
+    "summary": "Automated infrastructure provisioning with Terraform and Ansible for Kubernetes and MySQL clusters.",
+    "details": [],
+    "tech": ["Kubernetes", "Terraform", "Ansible", "Argo Workflows", "IaC"]
+  },
+  {
+    "slug": "neo-launcher",
+    "name": "Neo Launcher",
+    "type": "Personal Project",
+    "highlighted": true,
+    "role": "Sole Developer",
+    "summary": "Portable desktop app to optimize rapid context switching by caching window positions and launching built in scripts.",
+    "details": [],
+    "tech": ["Rust", "EGUI", "Windows"]
+  },
+  {
+    "slug": "nv-ssd-guard",
+    "name": "NV SSD Guard",
+    "type": "Personal Project",
+    "highlighted": true,
+    "role": "Sole Developer",
+    "summary": "User friendly app to stop bugged NVIDIA Windows drivers from ruining SSDs. Released on the same day the issue was reported.",
+    "details": [],
+    "tech": ["Rust", "EGUI", "Windows"]
+  }
+]

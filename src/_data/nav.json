@@ -1,0 +1,14 @@
+[
+  {
+    "label": "HOME",
+    "url": "/"
+  },
+  {
+    "label": "PROJECTS",
+    "url": "/projects.html"
+  },
+  {
+    "label": "EXPERIENCE",
+    "url": "/experience.html"
+  }
+]

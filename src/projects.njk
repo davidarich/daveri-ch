@@ -1,0 +1,66 @@
+---
+layout: base.njk
+title: Projects — Dave Rich
+description: Professional and personal software projects by Dave Rich — Go, Kubernetes, AWS, Rust, and infrastructure automation.
+permalink: /projects.html
+---
+      <div class="mx-auto max-w-7xl space-y-8 px-5 pt-10 pb-16 sm:px-8">
+        <section>
+          <div class="mb-3 flex items-center gap-4">
+            <h1 class="section-heading text-3xl sm:text-4xl">PROJECTS</h1>
+            <div class="section-rule"></div>
+          </div>
+          <div class="space-y-4">
+            {%- for project in projects %}
+            <article
+              id="{{ project.slug }}"
+              class="surface scroll-mt-24 p-5 sm:p-6"
+            >
+              <h2 class="text-2xl font-extrabold text-lime">
+                {{ project.name }}
+                {%- if project.highlighted %}
+                <svg
+                  class="ml-1 inline-block h-5 w-5 align-[-0.05em] text-cyan"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  role="img"
+                  aria-label="Highlighted project"
+                >
+                  <title>Highlighted project</title>
+                  <path
+                    d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"
+                  />
+                </svg>
+                {%- endif %}
+              </h2>
+              <p class="project-type text-sm font-semibold">
+                {{ project.type }}
+              </p>
+              <div class="mt-3 flex flex-wrap gap-3">
+                {%- for tech in project.tech %}
+                <span class="tech-pill">{{ tech }}</span>
+                {%- endfor %}
+              </div>
+              {%- if project.role %}
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Role</h3>
+              <p class="body-muted mt-1 text-slate-300">{{ project.role }}</p>
+              {%- endif %}
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Summary</h3>
+              <p class="body-muted mt-1 text-slate-300">
+                {{ project.summary }}
+              </p>
+              {%- if project.details | length %}
+              <h3 class="mt-4 text-xs font-extrabold tracking-[.2em] text-cyan uppercase">Details</h3>
+              <ul
+                class="body-muted mt-1 list-disc space-y-1.5 pl-5 text-slate-300 marker:text-cyan"
+              >
+                {%- for detail in project.details %}
+                <li>{{ detail }}</li>
+                {%- endfor %}
+              </ul>
+              {%- endif %}
+            </article>
+            {%- endfor %}
+          </div>
+        </section>
+      </div>
