@@ -5,7 +5,12 @@
     "location": "Pittsburgh, PA",
     "dates": "Nov 2025 – Present",
     "summary": "Achieved CKAD certification, configured Proxmox lab environments for CKA/CKAD study, and streamlined workflows using local LLMs and Claude Code.",
-    "details": []
+    "details": [
+      "Achieved Certified Kubernetes Application Developer (CKAD) certification",
+      "Configured lab virtual environments with Proxmox to study for Certified Kubernetes Administrator (CKA) and CKAD exams",
+      "Streamlined software development workflows using locally hosted open-source LLMs and Claude Code",
+      "Experimented with Rust and AI to build a desktop application which optimizes rapid context switching"
+    ]
   },
   {
     "slug": "cloud-software-engineer-webbula",
@@ -14,7 +19,15 @@
     "location": "Wexford, PA",
     "dates": "Nov 2023 – Oct 2025",
     "summary": "Built DNS validation and monitoring systems with Go, developed high-throughput email verification, automated AWS infrastructure with Terraform, and strengthened CI pipelines.",
-    "details": []
+    "details": [
+      "Created DNS parsing library for validating SPF, DKIM, and DMARC TXT records according to RFC specifications with Go",
+      "Engineered a proof-of-concept monitoring system for scheduled detection and reporting of customer DNS configuration issues using Go, AWS SQS, ECS, and containerized Scheduler-Agent-Supervisor architecture",
+      "Discovered novel email address verification method and architected proof-of-concept with Python scaling up to 1 million address verifications per hour",
+      "Automated EmailHygiene product environment provisioning with Terraform, AWS IAM, Elastic Beanstalk, EC2, and S3 which reduced creation from 2 days to less than 30 minutes",
+      "Strengthened 5 core company projects with Continuous Integration (CI) using GitHub Actions, Go unit tests, static analysis, and reproducible Docker builds",
+      "Restructured form data ingestion process with Apache Airflow, Python, Amazon S3, WordPress, and PHP",
+      "Standardized and documented development environments, enabling rapid onboarding of new team members for organization expansion"
+    ]
   },
   {
     "slug": "software-engineer-expedient",
@@ -23,7 +36,19 @@
     "location": "Pittsburgh, PA",
     "dates": "Sep 2017 – Apr 2022",
     "summary": "Developed internal PHP applications and Go microservices, adopted Kubernetes and GitOps, optimized multi-region ETL runtime by 90%, and helped achieve 99.99% uptime.",
-    "details": []
+    "details": [
+      "Developed internal ticketing and infrastructure change management application using PHP, JavaScript, SQL, and Symfony framework",
+      "Led architecture and implementation of cloud native REST API backend microservices using Go and Gin framework",
+      "Spearheaded adoption of Go programming language for microservices and ETL workflows which increased team velocity by 20% after 3 months",
+      "Adopted Infrastructure as Code (IaC) practices by deploying Kubernetes and MySQL on Ubuntu Linux with Terraform, Rancher, and Ansible",
+      "Automated deployments of Kubernetes manifests and CRDs using the GitOps pattern via Argo CD",
+      "Optimized multi-region ETL by leveraging Go goroutines and channels which reduced runtime by 90%",
+      "Pioneered developer workflow using Kubernetes, Skaffold, and shell scripts which sped up provisioning developer environments from 5 days to 3 hours",
+      "Designed architecture for multi-region high availability automated failover which enabled team to exceed uptime goal of 99.99%",
+      "Championed adoption of Kubernetes for container orchestration resulting in a reduction of virtual infrastructure by 50%",
+      "Conducted technical interviews with candidates for DevOps and Software Engineer roles",
+      "Resolved critical issues during 24/7 on-call rotation using Grafana, Prometheus, Elasticsearch, and Kibana monitoring and logging systems"
+    ]
   },
   {
     "slug": "senior-technician-expedient",
@@ -32,7 +57,12 @@
     "location": "Pittsburgh, PA",
     "dates": "Apr 2017 – Sep 2017",
     "summary": "Built an infrastructure alert-processing application and managed Linux systems and server operations.",
-    "details": []
+    "details": [
+      "Developed custom infrastructure alert processing application with Angular, TypeScript, and Node.js which reduced time to onboard new monitoring analysts by 80%",
+      "Managed customer and internal RHEL, CentOS, and Ubuntu Linux servers by patching, troubleshooting issues, and performing online disk expansions",
+      "Used Linux CLI (Bash) and common utilities such as awk, sed, grep, lsof, and netstat to troubleshoot issues and perform data restoration from EMC NetWorker backups",
+      "Promoted to Senior Technician and received Q3 2017 Internal Support award from Expedient for organizational impact of custom infrastructure alert processing application"
+    ]
   },
   {
     "slug": "technician-expedient",
@@ -41,7 +71,12 @@
     "location": "Pittsburgh, PA",
     "dates": "Mar 2015 – Apr 2017",
     "summary": "Supported managed backup environments across more than 6,000 servers and automated operational tasks with scripting.",
-    "details": []
+    "details": [
+      "Solved issues for managed backup environment of Windows and Linux file system, Microsoft Exchange, Microsoft SQL Server, and MySQL data for over 6,000 servers",
+      "Responded to customer emergency by optimizing restoration of over 1,600 production MSSQL databases with PowerShell to reduce downtime",
+      "Enabled rapid onboarding of a new customer by converting over 11,000 DNS records to CSV with Node.js because a DNS zone transfer was not possible",
+      "Received April 2016 Client Care Extra Effort Award from Expedient for quickly and efficiently resolving urgent customer issues by scripting solutions"
+    ]
   },
   {
     "slug": "analyst-expedient",
@@ -50,6 +85,10 @@
     "location": "Pittsburgh, PA",
     "dates": "Aug 2014 – Mar 2015",
     "summary": "Handled customer support intake and triage, and updated virtual machine resources using VMware vSphere.",
-    "details": []
+    "details": [
+      "Received customer support phone calls, handled ticket intake, and triaged high severity issues",
+      "Updated virtual machine resource configurations with VMware vSphere according to customer requirements",
+      "Earned promotion 5 months ahead of schedule for technical expertise across UNIX, Windows, backup, networking, and virtualization disciplines"
+    ]
   }
 ]
